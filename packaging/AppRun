@@ -1,0 +1,63 @@
+#!/bin/sh
+# AppImage entry point.
+#
+# Everything the app needs — a standalone CPython, PySide6 and Icon Mixer
+# itself — lives under usr/. Nothing is read from the user's system Python.
+set -eu
+
+HERE="$(dirname "$(readlink -f "${0}")")"
+
+APPDIR_PYTHON="${HERE}/usr/python/bin/python3"
+APP_ID="icon-mixer"
+
+# --install / --uninstall manage the desktop entry, so the AppImage can be
+# added to the application menu without any extra tooling.
+case "${1:-}" in
+    --install)
+        apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+        icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps"
+        mkdir -p "$apps" "$icons"
+        target="${APPIMAGE:-$(readlink -f "$0")}"
+        sed "s|^Exec=.*|Exec=\"${target}\"|" \
+            "${HERE}/${APP_ID}.desktop" > "${apps}/${APP_ID}.desktop"
+        cp "${HERE}/${APP_ID}.svg" "${icons}/${APP_ID}.svg"
+        command -v update-desktop-database >/dev/null 2>&1 &&
+            update-desktop-database "$apps" >/dev/null 2>&1 || true
+        echo "Installed Icon Mixer to your application menu."
+        echo "Keep the AppImage at: ${target}"
+        exit 0
+        ;;
+    --uninstall)
+        apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+        icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps"
+        rm -f "${apps}/${APP_ID}.desktop" "${icons}/${APP_ID}.svg"
+        command -v update-desktop-database >/dev/null 2>&1 &&
+            update-desktop-database "$apps" >/dev/null 2>&1 || true
+        echo "Removed Icon Mixer from your application menu."
+        echo "Delete the AppImage file itself to finish uninstalling."
+        exit 0
+        ;;
+    --help|-h)
+        echo "Icon Mixer — build your own icon theme."
+        echo
+        echo "  <no arguments>   launch the application"
+        echo "  --install        add to the application menu"
+        echo "  --uninstall      remove from the application menu"
+        echo "  --version        print the version"
+        exit 0
+        ;;
+esac
+
+# The bundled Qt needs to find its own plugins, not the host's — a mismatched
+# host platform plugin is the usual cause of "could not load the Qt platform
+# plugin" on a machine that also has Qt installed.
+QT_ROOT="$(echo "${HERE}"/usr/python/lib/python3.*/site-packages/PySide6)"
+if [ -d "${QT_ROOT}/Qt/plugins" ]; then
+    export QT_PLUGIN_PATH="${QT_ROOT}/Qt/plugins"
+fi
+unset QT_QPA_PLATFORM_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH
+
+# Host Python settings must not leak into the bundled interpreter.
+unset PYTHONPATH PYTHONHOME PYTHONSTARTUP
+
+exec "${APPDIR_PYTHON}" -m icon_mixer "$@"

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Icon Mixer application icon.
+
+  Four tiles in different colours stand for icons drawn from different themes;
+  the highlighted one is the pick. Shapes are kept chunky and the stroke widths
+  generous so it still reads at 16 px.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="chosen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fc3f2"/>
+      <stop offset="1" stop-color="#2a8fd0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Source tiles: three themes to choose between. -->
+  <rect x="6"  y="6"  width="22" height="22" rx="5" fill="#9b59b6"/>
+  <rect x="6"  y="36" width="22" height="22" rx="5" fill="#f39c12"/>
+  <rect x="36" y="36" width="22" height="22" rx="5" fill="#27ae60"/>
+
+  <!-- The picked tile, lifted out of the grid and ringed. -->
+  <rect x="34" y="4" width="26" height="26" rx="6" fill="url(#chosen)"/>
+  <rect x="34" y="4" width="26" height="26" rx="6" fill="none"
+        stroke="#ffffff" stroke-width="3" stroke-opacity="0.95"/>
+
+  <!-- Tick inside the picked tile. -->
+  <path d="M41 17.5 L45.5 22 L53 13.5" fill="none" stroke="#ffffff"
+        stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
