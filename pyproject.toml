@@ -1,0 +1,27 @@
+[project]
+name = "icon-mixer"
+version = "0.1.0"
+description = "Cherry-pick icons across themes and build your own freedesktop icon theme"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6>=6.6",
+]
+
+[project.scripts]
+icon-mixer = "icon_mixer.__main__:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/icon_mixer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

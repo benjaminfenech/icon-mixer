@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Icon Mixer
+GenericName=Icon Theme Builder
+Comment=Pick your favourite icons from several themes and build your own
+Exec=icon-mixer
+Icon=preferences-desktop-icons
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;
+Keywords=icon;theme;icons;appearance;customise;customize;
+StartupNotify=true
